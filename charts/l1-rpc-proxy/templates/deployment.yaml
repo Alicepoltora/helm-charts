@@ -12,8 +12,8 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/cm-dugtrio-yaml: {{.Files.Get "templates/cm-dugtrio-yaml.yaml" | sha256sum }}
-        checksum/cm-proxyd-toml: {{.Files.Get "templates/cm-proxyd-toml.yaml" | sha256sum }}
+        checksum/cm-dugtrio-yaml: {{ include "cm-dugtrio-yaml" . | sha256sum }}
+        checksum/cm-proxyd-toml: {{ include "cm-proxyd-toml" . | sha256sum }}
       {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
       {{- end }}

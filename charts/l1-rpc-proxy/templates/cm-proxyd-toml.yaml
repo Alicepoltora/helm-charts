@@ -1,3 +1,4 @@
+{{- define "cm-proxyd-toml" }}
 kind: ConfigMap
 apiVersion: v1
 metadata:
@@ -119,3 +120,4 @@ data:
     enable_backend_rate_limiter = false
     error_message = "L1 rate limit reached (should not happen)"
     use_redis = false
+{{- end }}
