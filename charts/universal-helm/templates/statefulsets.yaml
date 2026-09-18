@@ -22,7 +22,7 @@ spec:
   selector:
     matchLabels:
       statefulsetname: {{ $sts.name }}
-  replicas: {{ default 1 $sts.replicas }}
+  replicas: {{ if hasKey $sts "replicas" }}{{ $sts.replicas }}{{ else }}1{{ end }}
   template:
     metadata:
       name: {{ template "general.fullname" $ }}

@@ -1,0 +1,53 @@
+# Test values for universal-helm replicas behavior.
+# Validates that replicas: 0 is respected (not defaulted to 1),
+# missing replicas defaults to 1, and replicas: 2 works correctly.
+
+deployments:
+  - name: test-dep-missing-replicas
+    # replicas intentionally omitted — should default to 1
+    containers:
+      - name: app
+        image: test:latest
+
+  - name: test-dep-zero-replicas
+    replicas: 0
+    containers:
+      - name: app
+        image: test:latest
+
+  - name: test-dep-two-replicas
+    replicas: 2
+    containers:
+      - name: app
+        image: test:latest
+
+statefulsets:
+  - name: test-sts-missing-replicas
+    # replicas intentionally omitted — should default to 1
+    containers:
+      - name: app
+        image: test:latest
+    persistence:
+      size: 10Gi
+      storageClassName: localpv-hostpath
+      volumeMountPath: /data
+
+  - name: test-sts-zero-replicas
+    replicas: 0
+    containers:
+      - name: app
+        image: test:latest
+    persistence:
+      size: 10Gi
+      storageClassName: localpv-hostpath
+      volumeMountPath: /data
+
+  - name: test-sts-two-replicas
+    replicas: 2
+    containers:
+      - name: app
+        image: test:latest
+    persistence:
+      size: 10Gi
+      storageClassName: localpv-hostpath
+      volumeMountPath: /data
